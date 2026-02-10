@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Valentine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #ff80ab;
+            background-image: 
+                linear-gradient(45deg, #ffacc9 25%, transparent 25%), 
+                linear-gradient(-45deg, #ffacc9 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #ffacc9 75%), 
+                linear-gradient(-45deg, transparent 75%, #ffacc9 75%);
+            background-size: 60px 60px;
+            background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .card { 
+            background: white; 
+            padding: 60px; 
+            border: 8px solid #000; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 15px 15px 0px rgba(0,0,0,0.2);
+            width: 90%;
+            max-width: 700px;
+        }
+
+        .pixel-heart {
+            width: 20px;
+            height: 20px;
+            background: transparent;
+            margin-bottom: 140px; 
+            position: relative;
+            box-shadow: 
+                -20px 20px red, 0px 20px red, 40px 20px red, 60px 20px red,
+                -40px 40px red, -20px 40px red, 0px 40px red, 20px 40px red, 40px 40px red, 60px 40px red, 80px 40px red,
+                -40px 60px red, -20px 60px red, 0px 60px red, 20px 60px red, 40px 60px red, 60px 60px red, 80px 60px red,
+                -20px 80px red, 0px 80px red, 20px 80px red, 40px 80px red, 60px 80px red,
+                0px 100px red, 20px 100px red, 40px 100px red,
+                20px 120px red;
+            left: -20px; 
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* INCREASED SIZES BELOW */
+        .heyyy {
+            color: #ff4081;
+            font-size: 30px; /* Increased from 20px */
+            margin-bottom: 40px;
+            text-shadow: 3px 3px 0px #eee;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 26px; /* Increased from 18px */
+            line-height: 1.6;
+            margin: 0;
+            text-align: center;
+        }
+
+        .buttons {
+            margin-top: 60px;
+            display: flex;
+            gap: 25px;
+        }
+
+        button {
+            padding: 20px 30px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px; /* Increased from 12px */
+            border: 6px solid #000;
+            cursor: pointer;
+            box-shadow: 6px 6px 0px #000;
+        }
+
+        #yesBtn { background-color: #f595b7; color: white; }
+        #noBtn { background-color: #e85a4a; color: white; }
+
+        #success-page { display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="question-page" class="card">
+        <div class="pixel-heart"></div>
+        <div class="heyyy">HEYYY SHIFA CUTIEE!!!</div>
+        <h1>WILL YOU BE MY VALENTINE?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="showSuccess()">YES!</button>
+            <button id="noBtn" onclick="guiltTrip()">NO</button>
+        </div>
+    </div>
+
+    <div id="success-page" class="card">
+        <div class="pixel-heart"></div>
+        <h1 style="font-size: 45px; margin-top: 60px;">YESSSS!</h1>
+        <p style="font-size: 18px; margin-top: 40px;">SEE YOU ON THE 14TH!</p>
+    </div>
+
+    <script>
+        const messages = ["REALLY??😟", "ARE YOU SURE??", "PITY ME?🥹", "STOP IT🤧","THINK AGAIN!","PLSSSSS", "I'M CRYING..."];
+        let i = 0;
+
+        function guiltTrip() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            if (i < messages.length) {
+                noBtn.innerText = messages[i];
+                i++;
+            }
+            let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+            yesBtn.style.fontSize = (size + 8) + "px";
+            yesBtn.style.padding = (size + 10) + "px";
+        }
+
+        function showSuccess() {
+            document.getElementById('question-page').style.display = 'none';
+            document.getElementById('success-page').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
